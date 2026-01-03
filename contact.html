@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Panthacha Sukdib</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== 1. General & Reset ===== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f0ff 0%, #f0f8ff 100%);
+            color: #555; line-height: 1.6; min-height: 100vh;
+        }
+
+        /* ===== 2. Navigation ===== */
+        nav {
+            background-color: #D8BFD8; padding: 15px 0;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(216, 191, 216, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 20px;
+        }
+
+        .logo { color: #6A5ACD; font-size: 1.5rem; font-weight: bold; }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 20px; }
+        .nav-links a {
+            color: #6A5ACD; text-decoration: none; font-weight: 600;
+            padding: 8px 15px; border-radius: 20px; transition: 0.3s;
+            display: flex; align-items: center;
+        }
+        .nav-links a i { margin-right: 8px; }
+        .nav-links a:hover, .nav-links a.active {
+            color: #FF69B4; background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .menu-toggle { display: none; font-size: 1.8rem; color: #6A5ACD; cursor: pointer; }
+
+        /* ===== 3. Layout ===== */
+        .container {
+            max-width: 800px; margin: 100px auto 40px; padding: 0 20px;
+        }
+
+        .page {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px; padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(176, 224, 230, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .section-title {
+            color: #FF69B4; font-size: 2.2rem; margin-bottom: 40px;
+            border-bottom: 3px solid #FFD700; display: inline-block; padding-bottom: 5px;
+        }
+
+        /* ===== 4. Contact Items ===== */
+        .contact-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left;
+        }
+
+        .contact-item {
+            display: flex; align-items: center; background: white;
+            padding: 20px; border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .contact-item:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+
+        .contact-icon {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: white; margin-right: 15px; flex-shrink: 0;
+        }
+
+        /* Icon Colors */
+        .phone-icon { background: linear-gradient(135deg, #FFB6C1, #FF69B4); }
+        .email-icon { background: linear-gradient(135deg, #87CEEB, #4682B4); }
+        .insta-icon { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .fb-icon { background: linear-gradient(135deg, #6A5ACD, #483D8B); }
+
+        .contact-details h3 { font-size: 1.1rem; color: #6A5ACD; }
+        .contact-details p { font-size: 0.95rem; color: #777; word-break: break-all; }
+
+        /* ===== 5. Social Bar ===== */
+        .social-title { margin-top: 50px; margin-bottom: 20px; color: #6A5ACD; font-weight: 600; }
+
+        .social-icons {
+            display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 55px; height: 55px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.5rem; text-decoration: none;
+            transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .social-icon:hover { transform: scale(1.15) rotate(5deg); }
+
+        /* Reuse classes for social colors */
+        .phone-social { background: #FF69B4; }
+        .email-social { background: #4682B4; }
+        .insta-social { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .fb-social { background: #3b5998; }
+
+        /* ===== 6. Responsive ===== */
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed; right: -100%; top: 70px;
+                flex-direction: column; background: #D8BFD8;
+                width: 250px; height: 100vh; transition: 0.4s;
+                padding: 20px; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 15px 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">PANTHACHA SUKDIB</div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i>About me</a></li>
+                <li><a href="contact.html" class="active"><i class="fas fa-address-book"></i>Contact</a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i>Education</a></li>
+                <li><a href="hobbies.html"><i class="fas fa-heart"></i>Hobbies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page">
+            <h2 class="section-title">Contact Me</h2>
+            
+            <div class="contact-container">
+                <div class="contact-item">
+                    <div class="contact-icon phone-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Phone</h3>
+                        <p>098-381-6205</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon email-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p>S6702041610100@email.kmutnb.ac.th</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon insta-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Instagram</h3>
+                        <p>210__605</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon fb-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Facebook</h3>
+                        <p>TN Nui</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="social-title">Quick Links</h3>
+            <div class="social-icons">
+                <a href="tel:0983816205" class="social-icon phone-social" title="Call Me">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:S6702041610100@email.kmutnb.ac.th" class="social-icon email-social" title="Send Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://instagram.com/210__605" target="_blank" class="social-icon insta-social" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100021950201272" target="_blank" class="social-icon fb-social" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

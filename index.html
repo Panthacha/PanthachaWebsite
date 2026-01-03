@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panthacha Sukdib - Home</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== 1. General & Reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f0ff 0%, #f0f8ff 100%);
+            color: #555;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== 2. Navigation ===== */
+        nav {
+            background-color: #D8BFD8;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(216, 191, 216, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: #6A5ACD;
+            font-size: 1.5rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #6A5ACD;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a i { margin-right: 8px; }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FF69B4;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: #6A5ACD;
+            cursor: pointer;
+        }
+
+        /* ===== 3. Main Layout ===== */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+
+        .page {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(176, 224, 230, 0.3);
+            backdrop-filter: blur(10px);
+            min-height: 70vh;
+        }
+
+        /* ===== 4. Home Content ===== */
+        .home-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-image-container {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 6px solid #FFB6C1;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4);
+            transition: 0.5s ease;
+        }
+
+        .profile-image-container:hover { transform: scale(1.05); }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .home-content h1 {
+            font-size: 2.8rem;
+            color: #6A5ACD;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #FF69B4, #6A5ACD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .university-badge {
+            background: rgba(230, 230, 250, 0.5);
+            padding: 15px 25px;
+            border-radius: 15px;
+            border-left: 5px solid #FFD700;
+            margin: 20px 0;
+        }
+
+        /* ===== 5. Memories Section & Slider ===== */
+        .memories-section {
+            margin-top: 80px;
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        .section-title {
+            color: #FF69B4;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #FFD700;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        .slides img {
+            width: 100%;
+            min-width: 100%; /* บังคับให้รูปกว้างเต็มกรอบ */
+            height: 500px;    /* ปรับความสูงได้ตามต้องการ */
+            object-fit: cover; /* ทำให้รูปเต็มโดยไม่เบี้ยว */
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.4);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .slider-btn:hover { background: rgba(0,0,0,0.7); }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .memories-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            color: white;
+            font-weight: bold;
+            border-radius: 30px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: 0.3s;
+        }
+
+        .memories-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 20, 147, 0.5); }
+
+        /* ===== 6. Responsive ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #D8BFD8;
+                width: 250px;
+                height: 100vh;
+                transition: 0.4s;
+                padding: 20px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active { right: 0; }
+
+            .nav-links li { margin: 15px 0; }
+
+            .slides img { height: 300px; }
+
+            .home-content h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">PANTHACHA SUKDIB</div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i>About me</a></li>
+                <li><a href="contact.html"><i class="fas fa-address-book"></i>Contact</a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i>Education</a></li>
+                <li><a href="hobbies.html"><i class="fas fa-heart"></i>Hobbies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page">
+            <div class="home-content">
+                <div class="profile-image-container">
+                    <img src="nui.jpg" alt="Panthacha Sukdib" class="profile-image">
+                </div>
+                <h1>PANTHACHA SUKDIB</h1>
+                <h2>King Mongkut's University of Technology North Bangkok</h2>
+                <div class="university-badge">
+                    <p>Faculty of Technical Education, Computer Education</p>
+                </div>
+                <a href="#memories" class="memories-btn">My Memories</a>
+            </div>
+
+            <div id="memories" class="memories-section">
+                <h2 class="section-title">My Memories</h2>
+                <div class="slider">
+                    <div class="slides" id="slides">
+                        <img src="h1.jpg" alt="Memory 1">
+                        <img src="h2.jpg" alt="Memory 2">
+                        <img src="h3.jpg" alt="Memory 3">
+                        <img src="h4.jpg" alt="Memory 4">
+                    </div>
+                    <button class="slider-btn prev" onclick="prevSlide()">&#10094;</button>
+                    <button class="slider-btn next" onclick="nextSlide()">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Slider Logic ---
+        let currentIndex = 0;
+        const slidesContainer = document.getElementById("slides");
+        const totalSlides = slidesContainer.children.length;
+
+        function showSlide(index) {
+            if (index < 0) {
+                currentIndex = totalSlides - 1;
+            } else if (index >= totalSlides) {
+                currentIndex = 0;
+            } else {
+                currentIndex = index;
+            }
+            slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        function nextSlide() { showSlide(currentIndex + 1); }
+        function prevSlide() { showSlide(currentIndex - 1); }
+
+        // Auto slide ทุกๆ 5 วินาที
+        setInterval(nextSlide, 5000);
+
+        // --- Mobile Menu Logic ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

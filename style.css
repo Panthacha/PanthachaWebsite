@@ -1,0 +1,226 @@
+/* ===== 1. General Styles & Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f0ff 0%, #f0f8ff 100%);
+    color: #555;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===== 2. Navigation Bar ===== */
+nav {
+    background-color: #D8BFD8;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(216, 191, 216, 0.3);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    color: #6A5ACD;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: #6A5ACD;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #FF69B4;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Mobile Toggle */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #6A5ACD;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* ===== 3. Layout Containers ===== */
+.container {
+    max-width: 1200px;
+    margin: 100px auto 40px;
+    padding: 0 20px;
+}
+
+.page {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(176, 224, 230, 0.3);
+    min-height: 70vh;
+    backdrop-filter: blur(10px);
+}
+
+/* ===== 4. Profile Section (Home) ===== */
+.home-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.profile-image-container {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 6px solid #FFB6C1;
+    transition: 0.5s;
+}
+
+.profile-image-container:hover {
+    transform: scale(1.05);
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== 5. Memories Slider (CSS Animation) ===== */
+.slider {
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.slides {
+    display: flex;
+    width: 400%; /* สำหรับ 4 รูป */
+    animation: slideAction 16s infinite;
+}
+
+.slides img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+@keyframes slideAction {
+    0%, 20% { transform: translateX(0); }
+    25%, 45% { transform: translateX(-25%); }
+    50%, 70% { transform: translateX(-50%); }
+    75%, 95% { transform: translateX(-75%); }
+    100% { transform: translateX(0); }
+}
+
+/* Buttons */
+.memories-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 35px;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    color: white;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.memories-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+/* ===== 6. Contact Section ===== */
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    color: white;
+}
+
+.phone-icon { background: #FF69B4; }
+.email-icon { background: #87CEEB; }
+
+/* ===== 7. Responsive (Mobile) ===== */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* ซ่อนเมนูไว้ทางขวา */
+        width: 250px;
+        height: 100vh;
+        background: #D8BFD8;
+        flex-direction: column;
+        padding: 80px 20px;
+        transition: 0.4s;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.active {
+        right: 0; /* แสดงเมนู */
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .slides img {
+        height: 250px;
+    }
+}

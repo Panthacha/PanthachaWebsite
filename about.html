@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Panthacha Sukdib</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== 1. General & Reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f0ff 0%, #f0f8ff 100%);
+            color: #555;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== 2. Navigation ===== */
+        nav {
+            background-color: #D8BFD8;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(216, 191, 216, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: #6A5ACD;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #6A5ACD;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a i { margin-right: 8px; }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #FF69B4;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: #6A5ACD;
+            cursor: pointer;
+        }
+
+        /* ===== 3. Layout ===== */
+        .container {
+            max-width: 900px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+
+        .page {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(176, 224, 230, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            color: #FF69B4;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 3px solid #FFD700;
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 5px;
+        }
+
+        /* ===== 4. Info Cards ===== */
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 6px solid #6A5ACD;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            color: #6A5ACD;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        .info-card h3 i {
+            margin-right: 12px;
+            color: #FF69B4;
+        }
+
+        .info-item {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #6A5ACD;
+            width: 130px;
+            display: inline-block;
+        }
+
+        .bio-text p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        /* List styling for Interests */
+        .interest-list {
+            list-style: none;
+            padding-left: 5px;
+        }
+
+        .interest-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .interest-list li i {
+            color: #FF69B4;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== 5. Responsive ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #D8BFD8;
+                width: 250px;
+                height: 100vh;
+                transition: 0.4s;
+                padding: 20px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links li { margin: 15px 0; }
+            .info-label { width: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">PANTHACHA SUKDIB</div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="about.html" class="active"><i class="fas fa-user"></i>About me</a></li>
+                <li><a href="contact.html"><i class="fas fa-address-book"></i>Contact</a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i>Education</a></li>
+                <li><a href="hobbies.html"><i class="fas fa-heart"></i>Hobbies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page">
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-id-card"></i>Introduction</h3>
+                <div class="info-item"><span class="info-label">Full Name:</span> Panthacha Sukdib</div>
+                <div class="info-item"><span class="info-label">Nickname:</span> Nui</div>
+                <div class="info-item"><span class="info-label">Age:</span> 20 years old</div>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-university"></i>Short Biography</h3>
+                <div class="bio-text">
+                    <p>I am a second-year student at <strong>King Mongkut's University of Technology North Bangkok (KMUTNB)</strong>, majoring in Computer Education within the Faculty of Technical Education.</p>
+                    <p>My passion lies at the intersection of technology and teaching. I enjoy the hands-on technical skills involved in computer science, combined with the ability to share knowledge with others.</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-left-color: #FFB6C1;">
+                <h3><i class="fas fa-palette"></i>Special Interests</h3>
+                <div class="bio-text">
+                    <p>I have a strong passion for <strong>Graphic Design</strong>, including:</p>
+                    <ul class="interest-list">
+                        <li><i class="fas fa-check-circle"></i> Visual Design</li>
+                        <li><i class="fas fa-check-circle"></i> Illustration</li>
+                        <li><i class="fas fa-check-circle"></i> Digital & Traditional Painting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-left-color: #FFD700;">
+                <h3><i class="fas fa-bullseye"></i>Short-term Goal</h3>
+                <div class="bio-text">
+                    <p>To gain <strong>hands-on experience</strong> through internships and continuously improve my technical skills to prepare for my future career.</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-left-color: #87CEEB;">
+                <h3><i class="fas fa-rocket"></i>Long-term Goal</h3>
+                <div class="bio-text">
+                    <p>I aspire to work as a <strong>Freelancer</strong>, specifically in <strong>Interior Design</strong> or creative fields, where I can fully express my design ideas and bring unique concepts to life.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
